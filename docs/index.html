@@ -37,8 +37,8 @@ nav a{font-size:.84rem;font-weight:700;letter-spacing:.025em;text-decoration:non
 nav a:hover{text-decoration:underline}
 .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,var(--navy) 8%,var(--blue) 100%)}
 .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 95% 0%,rgba(201,163,76,.16),transparent 42%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(30px,5vw,70px);padding-block:clamp(44px,6vw,82px)}
-.eyebrow,.section-kicker,.stage-no,.lab-number,.lab-kind,.feature-label{
+.hero .wrap{position:relative;padding-block:clamp(44px,6vw,82px)}
+.eyebrow,.section-kicker,.stage-no,.lab-number,.lab-kind{
   font-weight:800;letter-spacing:.12em;text-transform:uppercase
 }
 .eyebrow{font-size:.72rem;color:var(--gold-light);margin:0 0 15px}
@@ -49,12 +49,6 @@ h1 em{font-style:normal;color:var(--gold-light)}
 .hero-copy{font:clamp(1.12rem,1.7vw,1.38rem)/1.55 var(--serif);color:#e3ebf4;max-width:640px;margin-bottom:23px}
 .metric strong{font:500 1.8rem/1.1 var(--serif);color:#fff}
 .metric span{font-size:.62rem;letter-spacing:.09em;color:#d6e2ef;margin-top:5px}
-.feature{margin:0;border:1px solid rgba(231,212,154,.45);background:#061728;box-shadow:0 18px 44px rgba(0,0,0,.22)}
-.feature-label{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--gold-light);font-size:.66rem;border-bottom:1px solid rgba(231,212,154,.3)}
-.feature img{width:100%;height:auto;display:block}
-.feature>a{display:block}
-.feature figcaption{padding:13px 15px;color:#d7e3ed;font-size:.84rem;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.feature figcaption a{color:var(--gold-light);font-weight:700}
 section{padding-block:clamp(38px,5vw,66px)}
 .section-kicker{font-size:.72rem;color:var(--gold-dark);margin:0 0 8px}
 h2{font:500 clamp(2rem,3.5vw,3.2rem)/1.14 var(--serif);letter-spacing:-.025em;margin:0 0 13px}
@@ -105,17 +99,15 @@ footer p{font-size:.85rem;max-width:900px;margin:0 0 10px}
 footer a{color:var(--gold-light)}
 .footer-line{margin-top:18px;padding-top:15px;border-top:1px solid #304359;font-size:.78rem}
 @media(max-width:950px){
-  .hero .wrap{grid-template-columns:1fr 1fr;gap:26px}
   .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
   .wrap{width:calc(100% - 30px)}
   .brand{padding:11px 0 9px}
-  .hero .wrap,.lesson-box{grid-template-columns:1fr}
-  .hero .wrap{padding-block:35px;gap:24px}
+  .lesson-box{grid-template-columns:1fr}
+  .hero .wrap{padding-block:35px}
   h1{font-size:clamp(2.65rem,10vw,4rem)}
-  .feature{max-width:540px}
   .lesson-box{gap:8px;padding:18px}
   .lab-grid{grid-template-columns:1fr}
 }
@@ -148,13 +140,6 @@ footer a{color:var(--gold-light)}
       <h1 id="page-title">AI and <em>Algorithmic Trading</em> Labs</h1>
       <p class="hero-copy">A research-led journey from market hypotheses to governed quantitative portfolios, with hands-on code, machine learning and language-model-assisted research.</p>
     </div>
-    <figure class="feature">
-      <div class="feature-label"><span>Featured visual</span><span>Lab 15</span></div>
-      <a href="assets/lab-15-discovery.png" aria-label="Open the Lab 15 infographic at full size">
-        <img src="assets/lab-15-discovery.png" width="3840" height="2160" alt="Where is alpha? The capstone visual summarises strategy evidence, trading costs and the research process." fetchpriority="high">
-      </a>
-      <figcaption><span>The Alpha Discovery Engine</span><a href="#lab-15">Explore Lab 15 →</a></figcaption>
-    </figure>
   </div>
 </section>
 <section id="learning-path" aria-labelledby="path-title">
