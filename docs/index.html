@@ -38,6 +38,7 @@ nav a:hover{text-decoration:underline}
 .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,var(--navy) 8%,var(--blue) 100%)}
 .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 95% 0%,rgba(201,163,76,.16),transparent 42%)}
 .hero .wrap{position:relative;padding-block:clamp(44px,6vw,82px)}
+.hero .wrap > div{width:fit-content;max-width:100%}
 .eyebrow,.section-kicker,.stage-no,.lab-number,.lab-kind{
   font-weight:800;letter-spacing:.12em;text-transform:uppercase
 }
@@ -46,7 +47,7 @@ h1,h2,h3,p,figure{margin-top:0}
 h1,h2,h3{color:var(--navy)}
 h1{font:500 clamp(2.8rem,5.5vw,5.35rem)/1.02 var(--serif);letter-spacing:-.045em;color:#fff;margin:0 0 20px}
 h1 em{font-style:normal;color:var(--gold-light)}
-.hero-copy{font:clamp(1.12rem,1.7vw,1.38rem)/1.55 var(--serif);color:#e3ebf4;max-width:640px;margin-bottom:23px}
+.hero-copy{font:clamp(1.12rem,1.7vw,1.38rem)/1.55 var(--serif);color:#e3ebf4;contain:inline-size;margin-bottom:0}
 .metric strong{font:500 1.8rem/1.1 var(--serif);color:#fff}
 .metric span{font-size:.62rem;letter-spacing:.09em;color:#d6e2ef;margin-top:5px}
 section{padding-block:clamp(38px,5vw,66px)}
