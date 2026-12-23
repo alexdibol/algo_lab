@@ -1,1 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and Algorithmic Trading Labs | AI for Finance Lab</title>
+<meta name="description" content="Explore 16 algorithmic trading labs through research, Colab notebooks, monographs, infographics and English audio classes.">
+<meta property="og:title" content="AI and Algorithmic Trading Labs">
+<meta property="og:description" content="A research-led journey from market hypotheses to governed quantitative portfolios.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexdibol.github.io/algo_lab/">
+<meta property="og:image" content="https://alexdibol.github.io/algo_lab/assets/lab-15-discovery.png">
+<style>
+:root{
+  --navy:#071d35;--blue:#123f68;--ink:#152231;--muted:#526578;
+  --paper:#f7f5ef;--white:#fff;--gold:#c9a34c;--gold-dark:#795817;
+  --gold-light:#e7d49a;--line:#d9d5ca;--soft:#f0ece1;
+  --sans:Inter,"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--blue);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button,input{font:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(1190px,calc(100% - 48px));margin-inline:auto}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;padding:10px 16px;z-index:10}
+.skip:focus{top:12px}
+header{background:#fff;border-bottom:2px solid var(--gold)}
+.brand{display:flex;justify-content:center;align-items:center;padding:16px 0 12px}
+.brand a{display:block;width:min(650px,100%);line-height:0}
+.brand img{width:100%;height:auto;display:block}
+nav{border-top:1px solid #e9e6df}
+nav .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,44px);padding:10px 0;flex-wrap:wrap}
+nav a{font-size:.84rem;font-weight:700;letter-spacing:.025em;text-decoration:none;color:var(--navy)}
+nav a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,var(--navy) 8%,var(--blue) 100%)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 95% 0%,rgba(201,163,76,.16),transparent 42%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(30px,5vw,70px);padding-block:clamp(44px,6vw,82px)}
+.eyebrow,.section-kicker,.stage-no,.lab-number,.lab-kind,.feature-label,.metric span{
+  font-weight:800;letter-spacing:.12em;text-transform:uppercase
+}
+.eyebrow{font-size:.72rem;color:var(--gold-light);margin:0 0 15px}
+h1,h2,h3,p,figure{margin-top:0}
+h1,h2,h3{color:var(--navy)}
+h1{font:500 clamp(2.8rem,5.5vw,5.35rem)/1.02 var(--serif);letter-spacing:-.045em;color:#fff;margin:0 0 20px}
+h1 em{font-style:normal;color:var(--gold-light)}
+.hero-copy{font:clamp(1.12rem,1.7vw,1.38rem)/1.55 var(--serif);color:#e3ebf4;max-width:640px;margin-bottom:23px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:11px 17px;text-decoration:none;font-weight:750;font-size:.87rem;border:1px solid var(--gold);line-height:1.4}
+.button.primary{background:var(--gold-light);color:var(--navy)}
+.button.secondary{color:#fff;background:transparent}
+.button:hover{background:var(--gold);color:var(--navy)}
+.metrics{display:flex;gap:clamp(18px,3vw,38px);margin-top:30px;border-top:1px solid rgba(255,255,255,.22);padding-top:18px}
+.metric{display:flex;flex-direction:column}
+.metric strong{font:500 1.8rem/1.1 var(--serif);color:#fff}
+.metric span{font-size:.62rem;letter-spacing:.09em;color:#d6e2ef;margin-top:5px}
+.feature{margin:0;border:1px solid rgba(231,212,154,.45);background:#061728;box-shadow:0 18px 44px rgba(0,0,0,.22)}
+.feature-label{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--gold-light);font-size:.66rem;border-bottom:1px solid rgba(231,212,154,.3)}
+.feature img{width:100%;height:auto;display:block}
+.feature>a{display:block}
+.feature figcaption{padding:13px 15px;color:#d7e3ed;font-size:.84rem;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.feature figcaption a{color:var(--gold-light);font-weight:700}
+section{padding-block:clamp(38px,5vw,66px)}
+.section-kicker{font-size:.72rem;color:var(--gold-dark);margin:0 0 8px}
+h2{font:500 clamp(2rem,3.5vw,3.2rem)/1.14 var(--serif);letter-spacing:-.025em;margin:0 0 13px}
+.section-lead{color:var(--muted);max-width:820px;margin:0 0 25px;font-size:1.03rem}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stage{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:20px;min-width:0}
+.stage-no{color:var(--gold-dark);font-size:.68rem}
+.stage h3{font:500 1.48rem/1.22 var(--serif);margin:11px 0 8px}
+.stage p{color:var(--muted);font-size:.94rem;margin:0}
+.lesson{padding:0 0 clamp(38px,5vw,66px)}
+.lesson-box{border-left:4px solid var(--gold);background:var(--soft);padding:22px 26px;display:grid;grid-template-columns:.7fr 1.3fr;gap:24px}
+.lesson-box h2{font-size:clamp(1.65rem,2.4vw,2.2rem);margin:0}
+.lesson-box p{margin:0;color:var(--muted)}
+.lesson-box p+p{margin-top:8px}
+.catalogue{background:#fff;border-top:1px solid var(--line)}
+.filters{background:var(--paper);border:1px solid var(--line);padding:16px;margin:0 0 22px}
+.search-label{display:block;font-weight:700;font-size:.85rem;color:var(--navy);margin-bottom:5px}
+.search{width:min(100%,440px);border:1px solid #a9b3bd;background:#fff;padding:10px 12px;color:var(--ink);border-radius:2px}
+.filter-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.filter-buttons button,.reset{cursor:pointer;border:1px solid var(--line);color:var(--navy);background:#fff;padding:6px 11px;font-size:.79rem;font-weight:700}
+.filter-buttons button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filter-buttons button:hover,.reset:hover{border-color:var(--gold-dark)}
+.count{font-size:.86rem;color:var(--muted);margin:0 0 15px}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lab-card{background:var(--paper);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;min-width:0;scroll-margin-top:14px}
+.lab-card.capstone{border:2px solid var(--gold);padding:19px}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lab-number{font-size:.72rem;color:var(--gold-dark)}
+.lab-kind{font-size:.6rem;color:var(--muted);letter-spacing:.07em}
+.lab-card h3{font:500 1.65rem/1.17 var(--serif);margin:12px 0 4px;letter-spacing:-.02em}
+.lab-sub{font-weight:700;font-size:.86rem;color:var(--blue);margin:0 0 8px}
+.lab-desc{font-size:.92rem;color:var(--muted);margin:0 0 17px;flex:1}
+.resources{border-top:1px solid var(--line);padding-top:11px;display:flex;gap:6px 12px;flex-wrap:wrap}
+.resources a{font-size:.79rem;font-weight:750;text-decoration:none;color:var(--blue)}
+.resources a:hover{text-decoration:underline}
+.audio{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);margin-top:12px;padding:9px 10px;color:var(--navy);text-decoration:none}
+.audio:hover{border-color:var(--gold-dark)}
+.play{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:var(--navy);color:#fff;font-size:.62rem;padding-left:2px}
+.audio small,.audio strong{display:block}
+.audio small{font-size:.65rem;color:var(--gold-dark);font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.audio strong{font-size:.8rem;line-height:1.35}
+.external{margin-left:auto;color:var(--gold-dark)}
+.access-note{font-size:.87rem;color:var(--muted);margin:0 0 18px}
+.empty{padding:20px;border:1px solid var(--line);background:var(--paper)}
+footer{background:#041426;color:#d0dce7;padding:28px 0}
+footer h2{color:#fff;font-size:1.5rem;margin-bottom:9px}
+footer p{font-size:.85rem;max-width:900px;margin:0 0 10px}
+footer a{color:var(--gold-light)}
+.footer-line{margin-top:18px;padding-top:15px;border-top:1px solid #304359;font-size:.78rem}
+@media(max-width:950px){
+  .hero .wrap{grid-template-columns:1fr 1fr;gap:26px}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .wrap{width:calc(100% - 30px)}
+  .brand{padding:11px 0 9px}
+  .hero .wrap,.lesson-box{grid-template-columns:1fr}
+  .hero .wrap{padding-block:35px;gap:24px}
+  h1{font-size:clamp(2.65rem,10vw,4rem)}
+  .feature{max-width:540px}
+  .lesson-box{gap:8px;padding:18px}
+  .lab-grid{grid-template-columns:1fr}
+}
+@media(max-width:430px){.stages{grid-template-columns:1fr}.metrics{gap:16px}.metric span{font-size:.57rem}nav .wrap{gap:12px}.lab-card{padding:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap brand">
+    <a href="https://alexdibol.github.io/ai_finance_lab/" aria-label="AI for Finance Lab home">
+      <img src="logo.webp" width="2048" height="405" alt="University of Cambridge, Judge Business School — AI for Finance Lab">
+    </a>
+  </div>
+  <nav aria-label="Main navigation">
+    <div class="wrap">
+      <a href="#learning-path">Learning path</a>
+      <a href="#catalogue">Lab catalogue</a>
+      <a href="#lab-15">Capstone</a>
+      <a href="https://github.com/alexdibol/algo_lab">GitHub repository ↗</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">AI for Finance Lab · Education &amp; research</p>
+      <h1 id="page-title">AI and <em>Algorithmic Trading</em> Labs</h1>
+      <p class="hero-copy">A research-led journey from market hypotheses to governed quantitative portfolios, with hands-on code, machine learning and language-model-assisted research.</p>
+      <div class="actions">
+        <a class="button primary" href="#catalogue">Explore the labs <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#lab-15">Discover the capstone <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="metrics" aria-label="Collection at a glance">
+        <div class="metric"><strong>16</strong><span>Lab topics</span></div>
+        <div class="metric"><strong>15</strong><span>Notebooks</span></div>
+        <div class="metric"><strong>15</strong><span>Monographs</span></div>
+        <div class="metric"><strong>16</strong><span>Audio classes</span></div>
+      </div>
+    </div>
+    <figure class="feature">
+      <div class="feature-label"><span>Featured visual</span><span>Lab 15</span></div>
+      <a href="assets/lab-15-discovery.png" aria-label="Open the Lab 15 infographic at full size">
+        <img src="assets/lab-15-discovery.png" width="3840" height="2160" alt="Where is alpha? The capstone visual summarises strategy evidence, trading costs and the research process." fetchpriority="high">
+      </a>
+      <figcaption><span>The Alpha Discovery Engine</span><a href="#lab-15">Explore Lab 15 →</a></figcaption>
+    </figure>
+  </div>
+</section>
+<section id="learning-path" aria-labelledby="path-title">
+  <div class="wrap">
+    <p class="section-kicker">The learning path</p>
+    <h2 id="path-title">From literature to intelligent research</h2>
+    <p class="section-lead">Each lab starts with an economic question. The monographs and notebooks connect the literature to progressively richer ways of modelling and evaluating the problem.</p>
+    <div class="stages">
+      <article class="stage"><span class="stage-no">Foundation</span><h3>Research &amp; literature</h3><p>Identify the mechanism, the evidence and the assumptions behind a trading idea.</p></article>
+      <article class="stage"><span class="stage-no">Stage 01</span><h3>Traditional algorithms</h3><p>Implement transparent rules and mathematical benchmarks in code.</p></article>
+      <article class="stage"><span class="stage-no">Stage 02</span><h3>Machine learning</h3><p>Test forecasting, classification and regime detection against the baseline.</p></article>
+      <article class="stage"><span class="stage-no">Stage 03</span><h3>Generative models</h3><p>Explore bounded language-model support for interpretation and research judgment.</p></article>
+    </div>
+  </div>
+</section>
+<section class="lesson" aria-labelledby="lesson-title">
+  <div class="wrap lesson-box">
+    <h2 id="lesson-title">The question behind the labs</h2>
+    <div>
+      <p><strong>Where is alpha?</strong> Persistent risk-adjusted excess returns are difficult to establish. Competition and information flows can erode apparent opportunities, while costs and risk exposures complicate the evidence.</p>
+      <p>The practical objective is disciplined strategy design, realistic execution and sound risk management. Lab 15 brings the earlier investigations together in a governed portfolio research process.</p>
+    </div>
+  </div>
+</section>
+<section class="catalogue" id="catalogue" aria-labelledby="catalogue-title">
+  <div class="wrap">
+    <p class="section-kicker">Explore the collection</p>
+    <h2 id="catalogue-title">Lab catalogue</h2>
+    <p class="section-lead">Begin with Lab 00, work through the market and execution studies, then finish with the Lab 15 capstone. Open a notebook, read the monograph, review the visual or listen to the English audio class.</p>
+    <p class="access-note">Audio links open Google Drive. Access may require sign-in and permission from the file owner.</p>
+    <div class="filters" id="filters" hidden>
+      <label class="search-label" for="lab-search">Search the labs</label>
+      <input class="search" id="lab-search" type="search" placeholder="Search by topic or lab number">
+      <div class="filter-buttons" role="group" aria-label="Filter labs by topic">
+        <button type="button" data-filter="all" aria-pressed="true">All labs</button>
+<button type="button" data-filter="foundations" aria-pressed="false">Foundations</button>
+<button type="button" data-filter="equities" aria-pressed="false">Equities</button>
+<button type="button" data-filter="signals" aria-pressed="false">Signals</button>
+<button type="button" data-filter="rates" aria-pressed="false">Rates &amp; credit</button>
+<button type="button" data-filter="commodities" aria-pressed="false">Commodities</button>
+<button type="button" data-filter="derivatives" aria-pressed="false">Derivatives</button>
+<button type="button" data-filter="execution" aria-pressed="false">Execution</button>
+<button type="button" data-filter="portfolio" aria-pressed="false">Portfolio</button>
+      </div>
+    </div>
+    <p class="count" id="lab-count" role="status" aria-live="polite">Showing all 16 labs</p>
+    <div class="lab-grid" id="lab-grid">
+      <article class="lab-card" id="lab-00" data-tags="foundations portfolio">
+  <div class="lab-top"><span class="lab-number">Lab 00</span><span class="lab-kind">Opening question</span></div>
+  <h3>Where is alpha?</h3>
+  <p class="lab-sub">The Fermi paradox of finance</p>
+  <p class="lab-desc">The opening question explores why durable, risk-adjusted alpha is so difficult to establish in a vast universe of possible strategies.</p>
+  <div class="resources" aria-label="Lab 00 resources"><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Where%20is%20alpha_%20The%20Fermi%20paradox.png" aria-label="Open Lab 00 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1TCXwyufbClINjONZt6ki0ydoSZ6v9KFL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 00, The Silence of Missing Alpha on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>The Silence of Missing Alpha</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-01" data-tags="equities portfolio">
+  <div class="lab-top"><span class="lab-number">Lab 01</span><span class="lab-kind">equities</span></div>
+  <h3>Active index allocation</h3>
+  <p class="lab-sub">AEGIS</p>
+  <p class="lab-desc">Explore regime-aware allocation across index funds and examine how a research agent can support portfolio decisions.</p>
+  <div class="resources" aria-label="Lab 01 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/AEGIS_Agentic_Index_Strategy.ipynb" aria-label="Open Lab 01 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_01_Indexing.pdf" aria-label="Open Lab 01 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/AEGIS_infographic_landscape.png" aria-label="Open Lab 01 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1POxPxFEgomLBOYe3Udz13NYB2VMa_Ulc/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 01, Daily ETF Regimes Versus Trading Costs on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Daily ETF Regimes Versus Trading Costs</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-02" data-tags="signals equities">
+  <div class="lab-top"><span class="lab-number">Lab 02</span><span class="lab-kind">signals</span></div>
+  <h3>Technical indicators</h3>
+  <p class="lab-sub">Regimes and meta-labeling</p>
+  <p class="lab-desc">Test combinations of technical indicators, market regimes and risk overlays against transparent trading rules.</p>
+  <div class="resources" aria-label="Lab 02 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Regime_Aware_Meta_Labeled_Technical_Ensemble_Claude.ipynb" aria-label="Open Lab 02 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_02_Technical.pdf" aria-label="Open Lab 02 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Technical_Meta_Labeling_Strategy_Infographic.png" aria-label="Open Lab 02 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1FF_7844wBGja8T4fMa0eYEdX-3ua1zzI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 02, Why Classic Chart Rules Fail Live on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Classic Chart Rules Fail Live</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-03" data-tags="signals">
+  <div class="lab-top"><span class="lab-number">Lab 03</span><span class="lab-kind">signals</span></div>
+  <h3>Fibonacci retracements</h3>
+  <p class="lab-sub">Testing chart patterns</p>
+  <p class="lab-desc">Examine whether retracement levels carry information beyond appropriate null models and alternative explanations.</p>
+  <div class="resources" aria-label="Lab 03 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Fibonacci_Retracements_Study.ipynb" aria-label="Open Lab 03 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_03_Fibonacci.pdf" aria-label="Open Lab 03 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/FIBONACCI%20INFOGRAPHICS.png" aria-label="Open Lab 03 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1sWA7Ht0aYDuvHHSa9GDuQYNc-FO9DXBR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 03, Testing the Fibonacci Chart Illusion on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Testing the Fibonacci Chart Illusion</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-04" data-tags="equities signals">
+  <div class="lab-top"><span class="lab-number">Lab 04</span><span class="lab-kind">equities</span></div>
+  <h3>Pairs trading</h3>
+  <p class="lab-sub">Statistical arbitrage</p>
+  <p class="lab-desc">Compare methods for selecting and trading related equities, with attention to convergence, costs and robustness.</p>
+  <div class="resources" aria-label="Lab 04 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/SP500_Pairs_Trading_Benchmark.ipynb" aria-label="Open Lab 04 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_04_Pairs.pdf" aria-label="Open Lab 04 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/SP500_Pairs_Trading_Infographic.png" aria-label="Open Lab 04 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/12W3-w9FKMFAZH0MB-CZPJseNLa549S6y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 04, Why Easy Pairs Trading Disappeared on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Easy Pairs Trading Disappeared</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-05" data-tags="commodities signals">
+  <div class="lab-top"><span class="lab-number">Lab 05</span><span class="lab-kind">commodities</span></div>
+  <h3>Commodity futures</h3>
+  <p class="lab-sub">Regime detection</p>
+  <p class="lab-desc">Study futures curves, market regimes and the economic forces behind commodity trading signals.</p>
+  <div class="resources" aria-label="Lab 05 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Commodity_Futures_Regime_Detection_Claude.ipynb" aria-label="Open Lab 05 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_05_Commodities.pdf" aria-label="Open Lab 05 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Commodity%20Regimes%20Infographic.png" aria-label="Open Lab 05 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1W_xAxI7G2DeXr4dP-n_nFvlUQqWriMY5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 05, Why Simple Trend Beat Bayesian Math on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Simple Trend Beat Bayesian Math</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-06" data-tags="equities portfolio">
+  <div class="lab-top"><span class="lab-number">Lab 06</span><span class="lab-kind">equities</span></div>
+  <h3>Fundamental investing</h3>
+  <p class="lab-sub">Company valuation</p>
+  <p class="lab-desc">Investigate financial statements, valuation and analyst information in a systematic equity portfolio.</p>
+  <div class="resources" aria-label="Lab 06 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/fundamentals_sp500_haiku.ipynb" aria-label="Open Lab 06 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_06_Fundamentals.pdf" aria-label="Open Lab 06 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Price_and_Strength_infographic_landscape.png" aria-label="Open Lab 06 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1NZ4MVvH_1r6z7v0eGTFmcm_dG--dZoG8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 06, Why Strong Companies Rarely Beat Index Funds on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Strong Companies Rarely Beat Index Funds</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-07" data-tags="signals equities">
+  <div class="lab-top"><span class="lab-number">Lab 07</span><span class="lab-kind">signals</span></div>
+  <h3>News and sentiment</h3>
+  <p class="lab-sub">Event-driven research</p>
+  <p class="lab-desc">Explore how information in financial news reaches prices and how language models can assist event analysis.</p>
+  <div class="resources" aria-label="Lab 07 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/News_Trading_ML_Agentic_Claude.ipynb" aria-label="Open Lab 07 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_07_News.pdf" aria-label="Open Lab 07 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Price_of_News_infographic_landscape.png" aria-label="Open Lab 07 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1QRfwGEJmwrkuyzq-HeQlPmIOjxDlMk9f/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 07, Why Trading Stock Market News Fails on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Trading Stock Market News Fails</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-08" data-tags="rates">
+  <div class="lab-top"><span class="lab-number">Lab 08</span><span class="lab-kind">rates</span></div>
+  <h3>Yield curve trading</h3>
+  <p class="lab-sub">Rates and carry</p>
+  <p class="lab-desc">Examine level, slope, curvature and the role of carry in fixed-income strategies.</p>
+  <div class="resources" aria-label="Lab 08 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Yield_Curve_Trading.ipynb" aria-label="Open Lab 08 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_08_Yield.pdf" aria-label="Open Lab 08 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Yield_curve_infographic.png" aria-label="Open Lab 08 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/19KlVIAwbUnS05YLEw1BoTwa0TacgveqB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 08, The Math of Yield Curve Trading on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>The Math of Yield Curve Trading</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-09" data-tags="derivatives portfolio">
+  <div class="lab-top"><span class="lab-number">Lab 09</span><span class="lab-kind">derivatives</span></div>
+  <h3>Structured products</h3>
+  <p class="lab-sub">Designing payoffs</p>
+  <p class="lab-desc">Build and compare option-based payoffs, including their embedded risks and implementation assumptions.</p>
+  <div class="resources" aria-label="Lab 09 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Structured_Products_Index_Options.ipynb" aria-label="Open Lab 09 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_09_Structuring.pdf" aria-label="Open Lab 09 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Shape_of_Return_infographic_landscape.png" aria-label="Open Lab 09 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1jGjqrKWZ5aNIhb4NNc856STT4gb9SVLQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 09, Why Simple Portfolios Beat Structured Notes on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Simple Portfolios Beat Structured Notes</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-10" data-tags="rates credit">
+  <div class="lab-top"><span class="lab-number">Lab 10</span><span class="lab-kind">rates</span></div>
+  <h3>Credit trading</h3>
+  <p class="lab-sub">CDS indices</p>
+  <p class="lab-desc">Study credit spreads, default exposure and the evidence for timing credit risk.</p>
+  <div class="resources" aria-label="Lab 10 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Credit_Trading_CDS_ML_Agentic_Claude.ipynb" aria-label="Open Lab 10 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_10_Credit.pdf" aria-label="Open Lab 10 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Price_of_Default_infographic_landscape.png" aria-label="Open Lab 10 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1HkIc83OMMMD2R4WbD9zYPHmVkSleG0aI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 10, Why Quants Fail to Time Credit Spreads on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Quants Fail to Time Credit Spreads</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-11" data-tags="equities signals">
+  <div class="lab-top"><span class="lab-number">Lab 11</span><span class="lab-kind">equities</span></div>
+  <h3>Merger arbitrage</h3>
+  <p class="lab-sub">Deal completion risk</p>
+  <p class="lab-desc">Analyse merger spreads, completion probabilities and the risks of a transaction failing.</p>
+  <div class="resources" aria-label="Lab 11 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_11_Merger_Arbitrage.ipynb" aria-label="Open Lab 11 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_11_Mergers.pdf" aria-label="Open Lab 11 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Price_of_a_Deal_infographic_landscape.png" aria-label="Open Lab 11 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1843F3-SZgIYaeyax3QDgB1DysY4sKwdy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 11, Why Humans Beat AI at Merger Arbitrage on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Humans Beat AI at Merger Arbitrage</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-12" data-tags="equities portfolio">
+  <div class="lab-top"><span class="lab-number">Lab 12</span><span class="lab-kind">equities</span></div>
+  <h3>Long–short equity</h3>
+  <p class="lab-sub">Factor investing</p>
+  <p class="lab-desc">Separate stock-selection claims from systematic factor exposures and portfolio construction effects.</p>
+  <div class="resources" aria-label="Lab 12 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_12_Long_Short_Equity.ipynb" aria-label="Open Lab 12 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_12_Factors.pdf" aria-label="Open Lab 12 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Anatomy_of_Equity_Alpha_infographic_landscape.png" aria-label="Open Lab 12 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1it8XjbmMlOZ10cMZ2tLkRbBZa-j9r28O/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 12, The Illusion of Stock Picking Skill on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>The Illusion of Stock Picking Skill</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-13" data-tags="derivatives signals">
+  <div class="lab-top"><span class="lab-number">Lab 13</span><span class="lab-kind">derivatives</span></div>
+  <h3>Volatility trading</h3>
+  <p class="lab-sub">Implied and realised volatility</p>
+  <p class="lab-desc">Investigate the variance risk premium, option prices and the practical limits of volatility forecasts.</p>
+  <div class="resources" aria-label="Lab 13 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_13_Volatility_Trading.ipynb" aria-label="Open Lab 13 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_13_Volatility.pdf" aria-label="Open Lab 13 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Trading_Uncertainty_infographic_landscape.png" aria-label="Open Lab 13 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/14jvIuSDP8H9C_jIM3E4I821OWay5j_1M/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 13, Why Volatility Trading Fails in Practice on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why Volatility Trading Fails in Practice</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card" id="lab-14" data-tags="execution">
+  <div class="lab-top"><span class="lab-number">Lab 14</span><span class="lab-kind">execution</span></div>
+  <h3>Market microstructure</h3>
+  <p class="lab-sub">Execution and costs</p>
+  <p class="lab-desc">Follow an order from a trading decision to execution, accounting for spreads, market impact and timing.</p>
+  <div class="resources" aria-label="Lab 14 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_14_Market_Microstructure_and_Execution.ipynb" aria-label="Open Lab 14 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_14_Microstructure.pdf" aria-label="Open Lab 14 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/The_Cost_of_Trading_infographic_landscape.png" aria-label="Open Lab 14 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/10K2RVV2jLtr7zMvaM-T44fvKYQOtV-Oi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 14, How Market Impact Destroys Trading Profits on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>How Market Impact Destroys Trading Profits</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+<article class="lab-card capstone" id="lab-15" data-tags="portfolio foundations">
+  <div class="lab-top"><span class="lab-number">Lab 15</span><span class="lab-kind">Capstone</span></div>
+  <h3>Autonomous quantitative portfolio</h3>
+  <p class="lab-sub">Capstone · The Alpha Discovery Engine</p>
+  <p class="lab-desc">Bring earlier strategies together in a governed research process and evaluate the contribution of each modelling layer.</p>
+  <div class="resources" aria-label="Lab 15 resources"><a href="https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_15_Autonomous_Quantitative_Portfolio.ipynb" aria-label="Open Lab 15 notebook in Google Colab">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_15_Discovery.pdf" aria-label="Open Lab 15 monograph PDF">Monograph <span aria-hidden="true">↗</span></a><a href="https://github.com/alexdibol/algo_lab/blob/main/infographics/Where_Is_Alpha_infographic_landscape.png" aria-label="Open Lab 15 infographic">Infographic <span aria-hidden="true">↗</span></a></div>
+  <a class="audio" href="https://drive.google.com/file/d/1mQMsYfVK_C6KSg8I6kvup2DcrO7pI9Ym/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Listen to Lab 15, Why AI Fails to Find Market Alpha on Google Drive">
+    <span class="play" aria-hidden="true">▶</span><span><small>English audio class</small><strong>Why AI Fails to Find Market Alpha</strong></span><span class="external" aria-hidden="true">↗</span>
+  </a>
+</article>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <p>No labs match your search.</p>
+      <button class="reset" id="reset" type="button">Clear filters</button>
+    </div>
+    <p class="access-note" style="margin-top:20px">Lab 00 introduces the question through its infographic and audio class. The <a href="https://github.com/alexdibol/algo_lab/blob/main/monographs/Lab_15_Discovery_Source.zip">Lab 15 LaTeX source bundle</a> is also available.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>Authorship and responsible use</h2>
+    <p>Generative AI tools support the preparation of some explanations, illustrations and computational examples. Pedagogical and editorial direction and responsibility remain with Alejandro Reynoso.</p>
+    <p>Materials are for education and research. Backtests depend on data, assumptions and costs. Historical results provide no assurance of future returns. Nothing here constitutes investment advice.</p>
+    <div class="footer-line">Alejandro Reynoso · AI for Finance Lab · <a href="https://github.com/alexdibol/algo_lab">Repository</a> · <a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  const filters=document.getElementById('filters');
+  const search=document.getElementById('lab-search');
+  const buttons=Array.from(filters.querySelectorAll('[data-filter]'));
+  const cards=Array.from(document.querySelectorAll('.lab-card'));
+  const count=document.getElementById('lab-count');
+  const empty=document.getElementById('empty');
+  let active='all';
+  function normalize(s){return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');}
+  const searchable=cards.map(c=>normalize(c.textContent+' '+c.dataset.tags));
+  function update(){
+    const query=normalize(search.value.trim());
+    let visible=0;
+    cards.forEach((card,i)=>{
+      const matchesTag=active==='all'||card.dataset.tags.split(' ').includes(active);
+      const matchesText=!query||searchable[i].includes(query);
+      card.hidden=!(matchesTag&&matchesText);
+      if(!card.hidden)visible++;
+    });
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));
+    count.textContent=visible===cards.length?'Showing all '+cards.length+' labs':'Showing '+visible+' of '+cards.length+' labs';
+    empty.hidden=visible!==0;
+  }
+  function reset(){active='all';search.value='';update();}
+  buttons.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;update();}));
+  search.addEventListener('input',update);
+  document.getElementById('reset').addEventListener('click',()=>{reset();search.focus();});
+  function reveal(){
+    const el=document.getElementById(location.hash.slice(1));
+    if(el&&el.classList.contains('lab-card')&&el.hidden){reset();el.scrollIntoView();}
+  }
+  window.addEventListener('hashchange',reveal);
+  filters.hidden=false;
+  reveal();
+})();
+</script>
+</body>
+</html>
 
