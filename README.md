@@ -45,7 +45,7 @@ Start with Lab 00 for the motivating question, work through Labs 01–14 for ind
 
 | Lab | Topic | Notebook | Monograph | Infographic | Audio class |
 |---|---|---|---|---|---|
-| 00 | Where is alpha? The Fermi paradox of finance | — | — | [PNG](infographics/Where%20is%20alpha_%20The%20Fermi%20paradox.png) | [Listen](https://drive.google.com/file/d/1TCXwyufbClINjONZt6ki0ydoSZ6v9KFL/view?usp=drivesdk) |
+| 00 | Where is alpha? The Fermi paradox of finance | — | [PDF](monographs/Lab_00_alpha.pdf) | [PNG](infographics/Where%20is%20alpha_%20The%20Fermi%20paradox.png) | [Listen](https://drive.google.com/file/d/1TCXwyufbClINjONZt6ki0ydoSZ6v9KFL/view?usp=drivesdk) |
 | 01 | Active index allocation · AEGIS | [Colab](https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/AEGIS_Agentic_Index_Strategy.ipynb) | [PDF](monographs/Lab_01_Indexing.pdf) | [PNG](infographics/AEGIS_infographic_landscape.png) | [Listen](https://drive.google.com/file/d/1POxPxFEgomLBOYe3Udz13NYB2VMa_Ulc/view?usp=drivesdk) |
 | 02 | Technical indicators and regimes | [Colab](https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Regime_Aware_Meta_Labeled_Technical_Ensemble_Claude.ipynb) | [PDF](monographs/Lab_02_Technical.pdf) | [PNG](infographics/Technical_Meta_Labeling_Strategy_Infographic.png) | [Listen](https://drive.google.com/file/d/1FF_7844wBGja8T4fMa0eYEdX-3ua1zzI/view?usp=drivesdk) |
 | 03 | Fibonacci retracements | [Colab](https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Fibonacci_Retracements_Study.ipynb) | [PDF](monographs/Lab_03_Fibonacci.pdf) | [PNG](infographics/FIBONACCI%20INFOGRAPHICS.png) | [Listen](https://drive.google.com/file/d/1sWA7Ht0aYDuvHHSa9GDuQYNc-FO9DXBR/view?usp=drivesdk) |
@@ -62,7 +62,7 @@ Start with Lab 00 for the motivating question, work through Labs 01–14 for ind
 | 14 | Market microstructure and execution | [Colab](https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_14_Market_Microstructure_and_Execution.ipynb) | [PDF](monographs/Lab_14_Microstructure.pdf) | [PNG](infographics/The_Cost_of_Trading_infographic_landscape.png) | [Listen](https://drive.google.com/file/d/10K2RVV2jLtr7zMvaM-T44fvKYQOtV-Oi/view?usp=drivesdk) |
 | 15 | Autonomous quantitative portfolio · capstone | [Colab](https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_15_Autonomous_Quantitative_Portfolio.ipynb) | [PDF](monographs/Lab_15_Discovery.pdf) | [PNG](infographics/Where_Is_Alpha_infographic_landscape.png) | [Listen](https://drive.google.com/file/d/1mQMsYfVK_C6KSg8I6kvup2DcrO7pI9Ym/view?usp=drivesdk) |
 
-Lab 00 introduces the question through its infographic and audio class. It has no notebook or monograph in this repository. The Lab 15 LaTeX source bundle is also available in [monographs/Lab_15_Discovery_Source.zip](monographs/Lab_15_Discovery_Source.zip).
+Lab 00 introduces the question through its monograph, infographic and audio class. It has no notebook. The Lab 15 LaTeX source bundle is also available in [monographs/Lab_15_Discovery_Source.zip](monographs/Lab_15_Discovery_Source.zip).
 
 ## How to use the materials
 
