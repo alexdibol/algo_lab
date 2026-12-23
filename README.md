@@ -62,7 +62,7 @@ Start with Lab 00 for the motivating question, work through Labs 01–14 for ind
 | 14 | Market microstructure and execution | [Colab](https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_14_Market_Microstructure_and_Execution.ipynb) | [PDF](monographs/Lab_14_Microstructure.pdf) | [PNG](infographics/The_Cost_of_Trading_infographic_landscape.png) | [Listen](https://drive.google.com/file/d/10K2RVV2jLtr7zMvaM-T44fvKYQOtV-Oi/view?usp=drivesdk) |
 | 15 | Autonomous quantitative portfolio · capstone | [Colab](https://colab.research.google.com/github/alexdibol/algo_lab/blob/main/notebooks/Lab_15_Autonomous_Quantitative_Portfolio.ipynb) | [PDF](monographs/Lab_15_Discovery.pdf) | [PNG](infographics/Where_Is_Alpha_infographic_landscape.png) | [Listen](https://drive.google.com/file/d/1mQMsYfVK_C6KSg8I6kvup2DcrO7pI9Ym/view?usp=drivesdk) |
 
-Lab 00 introduces the question through its monograph, infographic and audio class. It has no notebook. The Lab 15 LaTeX source bundle is also available in [monographs/Lab_15_Discovery_Source.zip](monographs/Lab_15_Discovery_Source.zip).
+Lab 00 introduces the question through its monograph, infographic and audio class. It has no notebook.
 
 ## How to use the materials
 
